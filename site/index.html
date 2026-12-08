@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a1212">
-  <meta name="description" content="Sadegh Bardouei's portfolio covers iOS development, software architecture, technical leadership, and computer vision with Python.">
+  <meta name="description" content="Sadegh Bardouei is a Tehran-based software engineer working on iOS, system architecture, real-time robotics, and machine learning.">
   <link rel="canonical" href="https://bardouei.space/">
   <title>Sadegh Bardouei | Software Engineer</title>
   <style>
@@ -230,7 +230,7 @@
       color: var(--accent);
       font: 700 1rem var(--mono);
     }
-    .muted, .card p, .experience-row > p, .skills-grid dd, .about-copy p {
+    .muted, .card p, .experience-highlights, .skills-grid dd, .about-copy p {
       color: var(--muted);
     }
     .tags, .social { padding: 0; list-style: none; }
@@ -259,6 +259,9 @@
       padding: 1.25rem 0;
     }
     .experience-row + .experience-row { border-top: 1px solid var(--line); }
+    .experience-highlights { padding-inline-start: 1.15rem; }
+    .experience-highlights li + li { margin-top: .35rem; }
+    .profile-details { display: grid; gap: 1rem; }
     .meta { margin-top: .35rem; font: .86rem/1.5 var(--mono); }
     .skills-grid dt { color: var(--accent); font-weight: 650; }
     .skills-grid dd { margin-top: .25rem; }
@@ -302,22 +305,13 @@
     </div>
   </header>
 
-  <!-- Before publishing:
-       Confirm the headline and years of experience.
-       Confirm job titles, dates, and status for Zahn Cloud, JP Droni, Tiva Soft,
-       and Treata Payesh Salamat. Review Namava's year range and official title.
-       Confirm figures, education details, and the official English school name.
-       Confirm roles and dates for i2t OCR and Radio Bina.
-       Confirm public details for Feedar, RoboPack, and the automation projects.
-       Verify the URLs and visibility of Modular-TCA-App and
-       Computer-Science-Foundations before linking them. -->
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro-title">
       <div class="shell hero-inner">
         <div>
           <p class="eyebrow">Sadegh Bardouei</p>
-          <h1 id="intro-title">Software Engineer &amp; Technical Lead</h1>
-          <p class="intro">I’m a software engineer based in Tehran, Iran. My work spans iOS development, software architecture, technical leadership, and computer vision. I’m currently expanding my work in Python backend development and applied AI.</p>
+          <h1 id="intro-title">Software Engineer</h1>
+          <p class="intro">I’m a software engineer based in Tehran, Iran. I design and build digital products, with experience in iOS architecture, engineering leadership, and real-time systems. At Feedar Technology Studio, I work on software architecture, robot-to-server communication, machine learning, and telepresence.</p>
           <div class="hero-actions">
             <a class="button" href="#projects">View projects <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#contact">Get in touch</a>
@@ -338,11 +332,11 @@
               <p class="command">$ cat experience.txt</p>
               <p>iOS architecture &amp; technical leadership</p>
               <p>Automated testing &amp; CI/CD</p>
-              <p>Python &amp; computer vision</p>
+              <p>Real-time systems &amp; machine learning</p>
             </div>
             <div>
               <p class="command">$ cat current-focus.txt</p>
-              <p>Python backend development &amp; applied AI<span class="cursor" aria-hidden="true"></span></p>
+              <p>Feedar Technology Studio · Software Engineer<span class="cursor" aria-hidden="true"></span></p>
             </div>
           </div>
         </div>
@@ -350,70 +344,126 @@
     </section>
 
     <section class="shell section" id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">Featured projects</h2>
+      <h2 class="section-title" id="projects-title">Selected work</h2>
       <div class="project-grid">
         <article class="card">
           <div class="card-heading">
             <span class="icon" aria-hidden="true">&lt;/&gt;</span>
-            <h3>Dental Imaging Tools</h3>
+            <h3>Robot Telepresence</h3>
           </div>
-          <p>Worked on modular iOS apps for a dental platform, including interactive image annotation and AI-assisted features.</p>
-          <ul class="tags"><li>iOS</li><li>Image annotation</li><li>Applied AI</li></ul>
-          <a class="detail" href="#zahn-cloud">Zahn Cloud experience <span aria-hidden="true">→</span></a>
+          <p>Designed a telepresence system for remote interaction and control. Implemented socket-based communication between robots and a server so the robots could respond in real time.</p>
+          <ul class="tags"><li>Robotics</li><li>Sockets</li><li>System design</li></ul>
+          <a class="detail" href="#feedar">Feedar experience <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
           <div class="card-heading">
             <span class="icon" aria-hidden="true">[·]</span>
-            <h3>Solar Panel Image Analysis</h3>
+            <h3>Video Streaming on iOS</h3>
           </div>
-          <p>Worked on Python applications for analyzing images of solar installations, using YOLO models and a custom image-labeling tool.</p>
-          <ul class="tags"><li>Python</li><li>Computer vision</li><li>YOLO</li></ul>
-          <a class="detail" href="#jp-droni">JP Droni experience <span aria-hidden="true">→</span></a>
+          <p>Led the modularization of core iOS systems at Namava and reached over 85% unit test coverage across the player, networking, and persistence layers.</p>
+          <ul class="tags"><li>iOS</li><li>MVVM-C</li><li>TDD</li></ul>
+          <a class="detail" href="#namava">Namava experience <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
           <div class="card-heading">
             <span class="icon" aria-hidden="true">&gt;_</span>
-            <h3>Personal Automation Hub</h3>
+            <h3>Business Software</h3>
           </div>
-          <p>A personal project plan to connect the Sadegh Orbit Telegram bot and an API with n8n and PostgreSQL for everyday automation.</p>
-          <ul class="tags" aria-label="Planned technologies"><li>Docker Compose</li><li>n8n</li><li>PostgreSQL</li></ul>
+          <p>Built CRM and ERP tools at Finowhale, automated data collection with web scrapers, and implemented multi-tenant applications that kept each organization’s data separate.</p>
+          <ul class="tags"><li>CRM</li><li>ERP</li><li>Multi-tenancy</li></ul>
+          <a class="detail" href="#finowhale">Finowhale experience <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
     <section class="shell section" id="experience" aria-labelledby="experience-title">
       <h2 class="section-title" id="experience-title">Experience</h2>
-      <article class="experience-row" id="zahn-cloud">
-        <div><h3>Zahn Cloud / Zahnärzte am Campus</h3><p class="meta muted">Germany · Dental software</p></div>
-        <p>Contributed to two modular iOS apps, dental image annotation, AI-assisted features, technical planning, and CI/CD.</p>
+      <article class="experience-row" id="feedar">
+        <div>
+          <h3>Feedar Technology Studio</h3>
+          <p class="meta">Software Engineer</p>
+          <p class="meta muted"><time datetime="2023-07">Jul 2023</time> – Present · Project-based · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Designed and implemented architectures for digital products, defining how components, modules, and interfaces interact so they can be maintained and extended.</li>
+          <li>Translated product requirements into technical designs and contributed to their implementation.</li>
+          <li>Designed and trained machine learning models for project requirements.</li>
+          <li>Implemented socket-based communication between robots and a server for real-time responses, and designed a telepresence system for remote interaction and control.</li>
+        </ul>
       </article>
-      <article class="experience-row" id="jp-droni">
-        <div><h3>JP Droni</h3><p class="meta muted">Italy · Computer vision</p></div>
-        <p>Worked on solar panel image analysis, YOLO-based detection, and a custom tool for labeling image data.</p>
+      <article class="experience-row" id="namava">
+        <div>
+          <h3>Namava</h3>
+          <p class="meta">iOS Engineer</p>
+          <p class="meta muted"><time datetime="2021-07">Jul 2021</time> – <time datetime="2023-07">Jul 2023</time> · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Led a five-member iOS team at a video-on-demand platform serving over 6 million active users across mobile and Smart TV clients.</li>
+          <li>Led architectural decisions, code reviews, and refactoring. Modularized core systems using MVVM-C and test-driven development.</li>
+          <li>Reached over 85% unit test coverage across the player, networking, and persistence layers.</li>
+          <li>Built CI/CD pipelines with Fastlane and GitLab Runner and resolved critical memory leaks using Instruments.</li>
+        </ul>
       </article>
-      <article class="experience-row">
-        <div><h3>Namava</h3><p class="meta muted">Iran · Video streaming · 2021–2023</p></div>
-        <p>Helped lead the iOS team and worked on video playback, app architecture, automated testing, and release workflows.</p>
+      <article class="experience-row" id="tiva-soft">
+        <div>
+          <h3>Tiva Soft</h3>
+          <p class="meta">iOS Engineer</p>
+          <p class="meta muted"><time datetime="2020-05">May 2020</time> – <time datetime="2021-03">Mar 2021</time> · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Replaced third-party dependencies with an in-house solution, reducing the app size by 50%.</li>
+          <li>Built real-time chat and telemedicine calling features for doctors and patients using Socket.IO and Jitsi.</li>
+          <li>Owned iOS architecture decisions and code quality standards, applying MVC and Factory patterns.</li>
+          <li>Optimized networking and authentication to keep sessions stable on low-bandwidth connections.</li>
+        </ul>
       </article>
-      <article class="experience-row">
-        <div><h3>Tiva Soft</h3><p class="meta muted">Iran · Digital health</p></div>
-        <p>Worked on healthcare applications with real-time chat and telemedicine services.</p>
+      <article class="experience-row" id="finowhale">
+        <div>
+          <h3>Finowhale</h3>
+          <p class="meta">iOS Developer</p>
+          <p class="meta muted"><time datetime="2018-12">Dec 2018</time> – <time datetime="2020-04">Apr 2020</time> · Project-based · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Contributed to system architecture, including how application components were organized and hosted on servers.</li>
+          <li>Implemented a CRM for customer records and interactions and developed an ERP for internal business operations.</li>
+          <li>Built web scrapers for automated data collection and implemented multi-tenant systems that kept each organization’s data separate.</li>
+          <li>Developed iOS applications and mobile features based on product requirements.</li>
+        </ul>
       </article>
-      <article class="experience-row">
-        <div><h3>Treata Payesh Salamat</h3><p class="meta muted">Iran · Digital health</p></div>
-        <p>Worked on healthcare applications for patients and physicians.</p>
+      <article class="experience-row" id="treata">
+        <div>
+          <h3>Treata Payesh Salamat</h3>
+          <p class="meta">iOS Developer</p>
+          <p class="meta muted"><time datetime="2018-07">Jul 2018</time> – <time datetime="2018-11">Nov 2018</time> · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Developed a health and wellness app from concept through deployment while working with a team of three developers.</li>
+          <li>Worked with design, product, and backend teams to turn requirements and designs into iOS features and coordinate their implementation.</li>
+        </ul>
+      </article>
+      <article class="experience-row" id="mani-pardazesh">
+        <div>
+          <h3>Mani Pardazesh</h3>
+          <p class="meta">Technical Office Specialist – PVC Card Equipment</p>
+          <p class="meta muted"><time datetime="2014-07">Jul 2014</time> – <time datetime="2018-07">Jul 2018</time> · On-site, Iran</p>
+        </div>
+        <ul class="experience-highlights">
+          <li>Provided technical support for PVC card printing and copying equipment.</li>
+          <li>Contributed to the design and development of a customer loyalty application.</li>
+          <li>Integrated NFC, RFID, and magnetic stripe card readers with software applications and built tools for reading and writing smart cards.</li>
+        </ul>
       </article>
     </section>
 
     <section class="shell section" id="skills" aria-labelledby="skills-title">
       <h2 class="section-title" id="skills-title">Skills &amp; tools</h2>
       <dl class="skills-grid">
-        <div class="card"><dt>iOS Development</dt><dd>Swift, SwiftUI, UIKit, RxSwift, Combine, Core Data, Vision</dd></div>
-        <div class="card"><dt>Architecture &amp; Quality</dt><dd>Modular design, MVVM-C, VIPER, TCA, Clean Architecture, TDD, unit and UI testing, CI/CD</dd></div>
-        <div class="card"><dt>Computer Vision</dt><dd>Python, OpenCV, YOLO, OCR, image processing and annotation</dd></div>
-        <div class="card"><dt>Technical Leadership</dt><dd>Technical planning, sprint planning, code review, cross-team coordination</dd></div>
-        <div class="card"><dt>Personal Projects</dt><dd>FastAPI, PostgreSQL, Docker, Docker Compose, n8n</dd></div>
-        <div class="card"><dt>Current Learning</dt><dd>Python backend development, multimodal AI, neural network architectures</dd></div>
+        <div class="card"><dt>iOS &amp; Swift</dt><dd>iOS, Swift, SwiftUI, UIKit, RxSwift, Combine, Core Data, Vision, Auto Layout</dd></div>
+        <div class="card"><dt>Architecture</dt><dd>MVVM-C, VIPER, TCA, Clean Architecture, system design, design patterns</dd></div>
+        <div class="card"><dt>Networking &amp; APIs</dt><dd>GraphQL, REST APIs, WebSockets</dd></div>
+        <div class="card"><dt>Testing &amp; Delivery</dt><dd>Unit testing, UI testing, TDD, CI/CD</dd></div>
+        <div class="card"><dt>Programming</dt><dd>Concurrency, data structures, algorithms, object-oriented programming, protocol-oriented programming</dd></div>
+        <div class="card"><dt>Collaboration</dt><dd>Problem solving, communication, collaboration, Agile/Scrum, adaptability</dd></div>
       </dl>
     </section>
 
@@ -421,12 +471,19 @@
       <h2 class="section-title" id="about-title">About</h2>
       <div class="about-grid">
         <div class="about-copy">
-          <h3>From mobile architecture to applied AI</h3>
-          <p>I’ve worked across video streaming, healthcare, and computer vision. I focus on making software easier to maintain through modular architecture, code review, and automated tests and releases. My current interests include building Python services and exploring assistants that work with text, voice, and images.</p>
+          <h3>From iOS engineering to real-time systems</h3>
+          <p>I’ve built software for video streaming, healthcare, and business operations. At Namava, I led an iOS team and worked on modular architecture, automated testing, and releases. My current work at Feedar brings together product architecture, real-time robot communication, and machine learning.</p>
         </div>
-        <div class="card">
-          <h3>Education</h3>
-          <p>Bachelor’s degree in Software Engineering<br>Qazvin University, Iran</p>
+        <div class="profile-details">
+          <article class="card" id="education">
+            <h3>Education</h3>
+            <p>B.Sc. in Software Engineering<br>Oudj Institute of Higher Education, Qazvin, Iran · <time datetime="2017">2017</time></p>
+            <p>Thesis focused on magnetic card technologies.</p>
+          </article>
+          <article class="card" id="languages">
+            <h3>Languages</h3>
+            <p>Persian · Native<br>English · Upper-intermediate (B2)<br>German · Elementary (A2)</p>
+          </article>
         </div>
       </div>
     </section>
