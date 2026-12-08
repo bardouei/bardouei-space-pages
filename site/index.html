@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a1212">
+  <meta name="description" content="Sadegh Bardouei's portfolio covers iOS development, software architecture, technical leadership, and computer vision with Python.">
+  <link rel="canonical" href="https://bardouei.space/">
+  <title>Sadegh Bardouei | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1212;
+      --panel: #0c1717;
+      --text: #f2f7f7;
+      --muted: #b0c6c4;
+      --accent: #5ff7c1;
+      --line: #294944;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      --sans: Geist, Inter, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.65 var(--sans);
+    }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 3px;
+    }
+    section[id], article[id] { scroll-margin-top: 1.5rem; }
+
+    .shell {
+      width: min(94rem, calc(100% - 2 * clamp(1rem, 3.4vw, 3.25rem)));
+      margin-inline: auto;
+    }
+    .skip {
+      position: fixed;
+      z-index: 2;
+      top: .75rem;
+      left: .75rem;
+      transform: translateY(-180%);
+      padding: .5rem 1rem;
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .skip:focus { transform: none; }
+    .site-header, .hero, footer { border-bottom: 1px solid var(--line); }
+    .header-inner, .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 2rem;
+      min-height: 4.6rem;
+      padding-block: .75rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .85rem;
+      font-size: 1.1rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .prompt { color: var(--accent); font: 700 1.6rem var(--mono); }
+    nav, .social {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .55rem clamp(.9rem, 2.5vw, 2.4rem);
+      font-family: var(--mono);
+    }
+    nav a, .social a { text-decoration: none; }
+    nav a { padding-block: .25rem; }
+
+    .hero {
+      background:
+        linear-gradient(90deg, #0a1212, transparent 48%, #0a1212),
+        linear-gradient(#29494440 1px, transparent 1px),
+        linear-gradient(90deg, #29494440 1px, transparent 1px),
+        radial-gradient(ellipse at 65% 0%, #102521, var(--bg) 70%);
+      background-size: auto, 9rem 9rem, 9rem 9rem, auto;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5.5rem);
+      padding-block: clamp(3rem, 5vw, 5rem);
+    }
+    .hero-inner > * { min-width: 0; }
+    .eyebrow, .section-title {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: #c2dad7;
+      font: 500 .92rem/1.4 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .section-title::before {
+      width: 4px;
+      height: 1.25rem;
+      background: var(--accent);
+      content: "";
+    }
+    h1 {
+      margin: 1.2rem 0 1.35rem;
+      font-size: clamp(2.5rem, 4.4vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -.052em;
+    }
+    .intro {
+      max-width: 43rem;
+      color: #d3e2e1;
+      font: clamp(.95rem, 1.35vw, 1.2rem)/1.65 var(--mono);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-top: 1.7rem;
+      font-family: var(--mono);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .8rem 1.2rem;
+      border-radius: .6rem;
+      background: var(--accent);
+      color: #071611;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button:hover { background: #98ffda; color: #071611; }
+    .text-link { text-decoration-color: var(--accent); }
+
+    .terminal {
+      overflow: hidden;
+      border: 1px solid #408c75;
+      border-radius: .7rem;
+      background: #08110f;
+      box-shadow: 0 16px 55px #02080766;
+      font: clamp(.82rem, 1.1vw, 1rem)/1.65 var(--mono);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 2.7rem;
+      padding: .55rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: #102520;
+    }
+    .dots { display: flex; gap: .4rem; }
+    .dots i {
+      width: .63rem;
+      height: .63rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .dots i:nth-child(2) { opacity: .75; }
+    .dots i:nth-child(3) { opacity: .45; }
+    .terminal-body {
+      display: grid;
+      gap: .85rem;
+      padding: clamp(1rem, 2.3vw, 2rem);
+    }
+    .command { color: var(--accent); font-weight: 650; }
+    .cursor {
+      display: inline-block;
+      width: .5ch;
+      height: .9em;
+      margin-left: .5ch;
+      background: var(--accent);
+      vertical-align: -.05em;
+    }
+
+    .section { padding-block: clamp(2.5rem, 4vw, 4rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-title { margin-bottom: 1.6rem; }
+    .section-title::after {
+      flex: 1;
+      height: 1px;
+      margin-left: .4rem;
+      background: var(--line);
+      content: "";
+    }
+    .project-grid, .skills-grid, .about-grid {
+      display: grid;
+      gap: clamp(.85rem, 2vw, 1.65rem);
+    }
+    .project-grid, .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .about-grid { grid-template-columns: 1.6fr 1fr; align-items: start; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .85rem;
+      padding: clamp(1rem, 2vw, 1.7rem);
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: linear-gradient(155deg, var(--panel), var(--bg));
+    }
+    .card-heading { display: flex; align-items: center; gap: .8rem; }
+    h3 {
+      font-size: clamp(1.13rem, 1.65vw, 1.55rem);
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+    .icon {
+      display: grid;
+      flex: 0 0 2.65rem;
+      height: 2.65rem;
+      place-items: center;
+      border: 1px solid #367763;
+      border-radius: .5rem;
+      background: #102621;
+      color: var(--accent);
+      font: 700 1rem var(--mono);
+    }
+    .muted, .card p, .experience-row > p, .skills-grid dd, .about-copy p {
+      color: var(--muted);
+    }
+    .tags, .social { padding: 0; list-style: none; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: auto;
+    }
+    .tags li {
+      padding: .2rem .5rem;
+      border: 1px solid #367763;
+      border-radius: .45rem;
+      background: #10211e;
+      color: #ccf7e9;
+      font: .78rem/1.4 var(--mono);
+    }
+    .detail {
+      color: var(--accent);
+      font: .85rem/1.5 var(--mono);
+    }
+    .experience-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: .55rem 2rem;
+      padding: 1.25rem 0;
+    }
+    .experience-row + .experience-row { border-top: 1px solid var(--line); }
+    .meta { margin-top: .35rem; font: .86rem/1.5 var(--mono); }
+    .skills-grid dt { color: var(--accent); font-weight: 650; }
+    .skills-grid dd { margin-top: .25rem; }
+    .about-copy p { margin-top: .7rem; max-width: 64ch; }
+    .contact-body {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .contact-body h3 { margin-bottom: .5rem; }
+    .email { overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); border-bottom: 0; }
+    .footer-inner { color: var(--muted); font: .85rem/1.5 var(--mono); }
+
+    @media (max-width: 64rem) {
+      .project-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 48rem) {
+      .hero-inner, .about-grid, .experience-row { grid-template-columns: 1fr; }
+      nav { font-size: .88rem; }
+    }
+    @media (max-width: 36rem) {
+      .project-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="prompt" aria-hidden="true">&gt;_</span> bardouei.space</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Before publishing:
+       Confirm the headline and years of experience.
+       Confirm job titles, dates, and status for Zahn Cloud, JP Droni, Tiva Soft,
+       and Treata Payesh Salamat. Review Namava's year range and official title.
+       Confirm figures, education details, and the official English school name.
+       Confirm roles and dates for i2t OCR and Radio Bina.
+       Confirm public details for Feedar, RoboPack, and the automation projects.
+       Verify the URLs and visibility of Modular-TCA-App and
+       Computer-Science-Foundations before linking them. -->
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="shell hero-inner">
+        <div>
+          <p class="eyebrow">Sadegh Bardouei</p>
+          <h1 id="intro-title">Software Engineer &amp; Technical Lead</h1>
+          <p class="intro">I’m a software engineer based in Tehran, Iran. My work spans iOS development, software architecture, technical leadership, and computer vision. I’m currently expanding my work in Python backend development and applied AI.</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View projects <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="terminal" role="group" aria-label="Profile summary">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>sadegh@bardouei: ~</span>
+          </div>
+          <div class="terminal-body">
+            <div>
+              <p class="command">$ whoami</p>
+              <p>Sadegh Bardouei</p>
+              <p class="muted">Tehran, Iran</p>
+            </div>
+            <div>
+              <p class="command">$ cat experience.txt</p>
+              <p>iOS architecture &amp; technical leadership</p>
+              <p>Automated testing &amp; CI/CD</p>
+              <p>Python &amp; computer vision</p>
+            </div>
+            <div>
+              <p class="command">$ cat current-focus.txt</p>
+              <p>Python backend development &amp; applied AI<span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Featured projects</h2>
+      <div class="project-grid">
+        <article class="card">
+          <div class="card-heading">
+            <span class="icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Dental Imaging Tools</h3>
+          </div>
+          <p>Worked on modular iOS apps for a dental platform, including interactive image annotation and AI-assisted features.</p>
+          <ul class="tags"><li>iOS</li><li>Image annotation</li><li>Applied AI</li></ul>
+          <a class="detail" href="#zahn-cloud">Zahn Cloud experience <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <div class="card-heading">
+            <span class="icon" aria-hidden="true">[·]</span>
+            <h3>Solar Panel Image Analysis</h3>
+          </div>
+          <p>Worked on Python applications for analyzing images of solar installations, using YOLO models and a custom image-labeling tool.</p>
+          <ul class="tags"><li>Python</li><li>Computer vision</li><li>YOLO</li></ul>
+          <a class="detail" href="#jp-droni">JP Droni experience <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <div class="card-heading">
+            <span class="icon" aria-hidden="true">&gt;_</span>
+            <h3>Personal Automation Hub</h3>
+          </div>
+          <p>A personal project plan to connect the Sadegh Orbit Telegram bot and an API with n8n and PostgreSQL for everyday automation.</p>
+          <ul class="tags" aria-label="Planned technologies"><li>Docker Compose</li><li>n8n</li><li>PostgreSQL</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title" id="experience-title">Experience</h2>
+      <article class="experience-row" id="zahn-cloud">
+        <div><h3>Zahn Cloud / Zahnärzte am Campus</h3><p class="meta muted">Germany · Dental software</p></div>
+        <p>Contributed to two modular iOS apps, dental image annotation, AI-assisted features, technical planning, and CI/CD.</p>
+      </article>
+      <article class="experience-row" id="jp-droni">
+        <div><h3>JP Droni</h3><p class="meta muted">Italy · Computer vision</p></div>
+        <p>Worked on solar panel image analysis, YOLO-based detection, and a custom tool for labeling image data.</p>
+      </article>
+      <article class="experience-row">
+        <div><h3>Namava</h3><p class="meta muted">Iran · Video streaming · 2021–2023</p></div>
+        <p>Helped lead the iOS team and worked on video playback, app architecture, automated testing, and release workflows.</p>
+      </article>
+      <article class="experience-row">
+        <div><h3>Tiva Soft</h3><p class="meta muted">Iran · Digital health</p></div>
+        <p>Worked on healthcare applications with real-time chat and telemedicine services.</p>
+      </article>
+      <article class="experience-row">
+        <div><h3>Treata Payesh Salamat</h3><p class="meta muted">Iran · Digital health</p></div>
+        <p>Worked on healthcare applications for patients and physicians.</p>
+      </article>
+    </section>
+
+    <section class="shell section" id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills &amp; tools</h2>
+      <dl class="skills-grid">
+        <div class="card"><dt>iOS Development</dt><dd>Swift, SwiftUI, UIKit, RxSwift, Combine, Core Data, Vision</dd></div>
+        <div class="card"><dt>Architecture &amp; Quality</dt><dd>Modular design, MVVM-C, VIPER, TCA, Clean Architecture, TDD, unit and UI testing, CI/CD</dd></div>
+        <div class="card"><dt>Computer Vision</dt><dd>Python, OpenCV, YOLO, OCR, image processing and annotation</dd></div>
+        <div class="card"><dt>Technical Leadership</dt><dd>Technical planning, sprint planning, code review, cross-team coordination</dd></div>
+        <div class="card"><dt>Personal Projects</dt><dd>FastAPI, PostgreSQL, Docker, Docker Compose, n8n</dd></div>
+        <div class="card"><dt>Current Learning</dt><dd>Python backend development, multimodal AI, neural network architectures</dd></div>
+      </dl>
+    </section>
+
+    <section class="shell section" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h3>From mobile architecture to applied AI</h3>
+          <p>I’ve worked across video streaming, healthcare, and computer vision. I focus on making software easier to maintain through modular architecture, code review, and automated tests and releases. My current interests include building Python services and exploring assistants that work with text, voice, and images.</p>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <p>Bachelor’s degree in Software Engineering<br>Qazvin University, Iran</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <div class="contact-body">
+        <div>
+          <h3>Let’s talk about your project</h3>
+          <a class="text-link email" href="mailto:sadegh.bardouei@gmail.com">sadegh.bardouei@gmail.com</a>
+        </div>
+        <ul class="social" aria-label="Profiles">
+          <li><a href="https://github.com/bardouei">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/sadegh-bardouei/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Sadegh Bardouei</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
